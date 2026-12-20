@@ -44,6 +44,12 @@ Zinit loads `zsh-autosuggestions`, `zsh-syntax-highlighting`, and `zsh-completio
 
 New accounts inherit `.zshrc` and `.zshenv` from `/etc/skel`. The former defines `grep`, `ls`, `ll`, and `la` aliases. The latter skips Ubuntu's early `compinit` call so Zinit can initialize completions after loading the plugins. Existing Ubuntu users who want the same behavior can set `skip_global_compinit=1` in their own `~/.zshenv`.
 
+### Keyboard shortcuts
+
+Press Up or Down at an empty prompt to browse history. Type the first word of a command to filter the results. Both normal and application cursor keys work.
+
+Use `Ctrl+T` or `Alt+V` to insert paths with fzf. If Guake uses `Ctrl+T` for new tabs, you can keep that shortcut and use `Alt+V` in Zsh. Alternatively, move Guake's new-tab shortcut to `Ctrl+Shift+T` to free `Ctrl+T` for fzf and other terminal applications.
+
 ## Variables
 
 Set these in inventory or play variables to override the release defaults:
@@ -56,3 +62,7 @@ Set these in inventory or play variables to override the release defaults:
 | `zsh_fzf_sha256` | See [role defaults](defaults/main.yml) | fzf archive SHA-256 checksums keyed by `x86_64` and `aarch64`. |
 
 When overriding a version, also supply the matching archive checksum for each target architecture. The role installs a binary if it is missing or its `--version` command fails, and reuses binaries that run successfully.
+
+## License
+
+Licensed under MIT license. See [LICENSE](LICENSE.md) for details.

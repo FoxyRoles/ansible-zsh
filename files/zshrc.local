@@ -42,15 +42,16 @@ setopt HIST_IGNORE_SPACE    # vynechá příkaz začínající z historie
 setopt SHARE_HISTORY        # sdílená mezi sessions
 setopt INC_APPEND_HISTORY   # zapisuje průběžně, ne až při exitu
 setopt HIST_SAVE_NO_DUPS
-setopt SHARE_HISTORY        # sdílená historie mezi sessions
 
 HISTSIZE=10000
 SAVEHIST=10000
 HISTFILE="${HOME}/.zsh_history"
 
-# Lepší klávesové zkratky pro historii
-bindkey '^[[A' history-search-backward   # šipka nahoru
-bindkey '^[[B' history-search-forward     # šipka dolů
+# Šipky ↑/↓ filtrují historii podle prvního slova v obou režimech terminálu
+bindkey '^[[A' history-search-backward
+bindkey '^[[B' history-search-forward
+bindkey '^[OA' history-search-backward
+bindkey '^[OB' history-search-forward
 
 # compinit
 if (( $+functions[zicompinit] )); then zicompinit && zicdreplay; fi
@@ -58,6 +59,7 @@ if (( $+functions[zicompinit] )); then zicompinit && zicdreplay; fi
 # Setup fzf
 path=( /usr/local/share/fzf/bin "${(@)path:#/usr/local/share/fzf/bin}" )
 source <(fzf --zsh)
+bindkey '^[v' fzf-file-widget  # Alt+V jako alternativa k Ctrl+T v Guake
 
 # Starship prompt
 export STARSHIP_CONFIG="/etc/starship/starship.toml"
